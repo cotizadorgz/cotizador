@@ -298,17 +298,40 @@ export const PERFILES = {
   car: {
     id: "car", nombre: "Respaldo para carniceras", familia: "carniceras",
     aleta: e => (e.dobles ? "doble" : "simple"),
-    seccionesFicha: e => (e.dobles ? 4 : 3),
-    campos: [S("dobles","Batería", [[false,"3 secciones simples"],[true,"4 secciones dobles"]]), A("ej. 1.40")],
+    seccionesFicha: e => (e.enchapado === false ? e.secciones : (e.dobles ? 4 : 3)),
+    // 08/12/2026: versión sin chapa ni ventiladores. Enchapada es la de la lista
+    // (3 simples o 4 dobles, precio/metro publicado). Sin enchapar se elige el tipo
+    // de sección y la cantidad, y se cobra como los laterales sin enchapar:
+    // sección × tarifa × ancho + costados de aluminio.
+    campos: [
+      S("dobles","Batería", [[false,"3 secciones simples"],[true,"4 secciones dobles"]], e => e.enchapado !== false),
+      S("dobles","Tipo de sección", [[false,"Simples"],[true,"Dobles"]], e => e.enchapado === false),
+      N("secciones","Secciones",1,"ej. 3", e => e.enchapado === false),
+      A("ej. 1.40")],
     defaults: { dobles: false },
+    chapa: true,
+    textoSinChapa: "sin enchapar y sin ventilador",
     // 02/10/2026: un 300mm sale $66 en todos lados. Revisa la decisión del
     // 19/08/2026, que decía tarifa fija "aunque se elija un v300".
     ventTarifa: "real",
-    ventDefault: e => v("v250", e.cantVent ?? 2),
-    bateria: (e, P) => ({
-      concepto: `Batería ${e.dobles ? "4 sec dobles" : "3 sec simples"} × ${num(e.ancho)}m`,
-      importe: (e.dobles ? P.precioMetro.carnicerasDoble : P.precioMetro.carnicerasSimple) * e.ancho
-    })
+    ventDefault: e => (e.enchapado === false ? sinVent() : v("v250", e.cantVent ?? 2)),
+    bateria: (e, P, av) => {
+      if (e.enchapado !== false) {
+        return { concepto: `Batería ${e.dobles ? "4 sec dobles" : "3 sec simples"} × ${num(e.ancho)}m`,
+          importe: (e.dobles ? P.precioMetro.carnicerasDoble : P.precioMetro.carnicerasSimple) * e.ancho };
+      }
+      // Las secciones sólo existen sin enchapar: no van en P.rangos, que las exigiría
+      // también en los modelos de lista.
+      if (!(e.secciones >= 2 && e.secciones <= 7)) {
+        av.push({ nivel: "error", msg: `Carnicera sin enchapar: las secciones van de 2 a 7 (cargaste ${e.secciones ?? "nada"}).` });
+      }
+      return { concepto: `Batería ${e.secciones} sec ${e.dobles ? "dobles" : "simples"} × ${num(e.ancho)}m`,
+        importe: (e.secciones || 0) * (e.dobles ? P.tarifas.seccionDoble : P.tarifas.seccionSimple58) * e.ancho,
+        nota: `Sin enchapar: ${usd(P.tarifas.seccionSimple58)} por sección simple · ${usd(P.tarifas.seccionDoble)} por sección doble, por metro de ancho` };
+    },
+    adicionales: (e, P) => e.enchapado === false
+      ? [{ concepto: "Costados de aluminio", importe: P.adicionales.costadosAluminio.car, nota: "Sólo sin enchapar: en la enchapada ya van dentro del precio/metro" }]
+      : []
   },
 
   da: {

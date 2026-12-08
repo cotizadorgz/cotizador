@@ -10,7 +10,7 @@ import { montarDespacho } from "./despacho-app.js";
 
 // Se sube a mano en cada publicación. Sirve para confirmar de un vistazo que el
 // navegador cargó la versión nueva y no una copia guardada.
-export const VERSION = "17.5";
+export const VERSION = "17.6";
 
 const $ = id => document.getElementById(id);
 const fmtHPtexto = h => ({ 0.25: "1/4", 0.33: "1/3", 0.5: "1/2", 0.75: "3/4" })[h] || String(h).replace(".", ",");
@@ -193,6 +193,8 @@ function dibujarModos() {
     b.onclick = () => {
       estado.modo = modo; estado.vents = null;
       if (modo === "modelo") estado.entrada = { ...estado.entrada, ...entradaDesdeModelo(estado.pid, estado.modelo) };
+      // A medida ya no es ese modelo: sin esto el texto al cliente decía "Mod.73".
+      else delete estado.entrada.modelo;
       invalidar(); render();
     };
     cont.appendChild(b);

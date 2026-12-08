@@ -47,6 +47,7 @@ export const PRECIOS = {
     costadosAluminio: {
       pt: 5,
       oli: 8, fs: 8, fc: 8, t58: 8, t38: 8, da: 8,
+      car: 8,                    // carnicera sin enchapar (08/12/2026), igual que los laterales
       cub: 10, rcam: 10,
       fd: [[5, 8], [7, 12]]      // por secciones: hasta 5 → $8 · 6 y 7 → $12
     },

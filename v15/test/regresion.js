@@ -55,6 +55,17 @@ for (const m of L.RCAM) {
 for (const m of L.T58) chk("Techo 5/8\"", m.et, m.cc, usd("t58", { enchapado: true, secciones: m.secciones, ancho: m.ancho, bandeja: m.bandeja }));
 for (const m of L.T38) chk("Techo 3/8\"", m.et, m.cc, usd("t38", { enchapado: true, secciones: m.secciones, ancho: m.ancho, bandeja: m.bandeja }));
 for (const m of L.CAR) chk("Carniceras", m.et, m.cc, usd("car", { dobles: m.dobles, ancho: m.ancho, cantVent: m.cantVent }));
+// 08/12/2026: sin chapa ni ventiladores, como los laterales sin enchapar.
+// 3 dobles × $24 × 1,60 + $8 de costados = 123,20 · 3 simples × $30 × 1,40 + $8 = 134.
+chk("Carniceras sin chapa", "3 dobles × 1,60", 123.20, usd("car", { enchapado: false, dobles: true, secciones: 3, ancho: 1.6 }));
+chk("Carniceras sin chapa", "3 simples × 1,40", 134, usd("car", { enchapado: false, dobles: false, secciones: 3, ancho: 1.4 }));
+{
+  const sc = cotizar(PERFILES.car, { enchapado: false, dobles: true, secciones: 3, ancho: 1.6 });
+  chkOk("Carniceras sin chapa", "No lleva ventiladores", Object.values(sc.entrada.vents || {}).every(n => !n));
+  chkOk("Carniceras sin chapa", "El texto lo aclara",
+        etiquetaCliente(PERFILES.car, sc.entrada) === "Respaldo para carniceras — sin enchapar y sin ventilador",
+        etiquetaCliente(PERFILES.car, sc.entrada));
+}
 for (const m of L.PT)  chk("Piso torteras", m.et, m.cc, usd("pt", { enchapado: true, secciones: m.secciones, ancho: m.ancho }));
 
 // ── Bugs de la v14 que la v15 tiene que dejar arreglados ─────────────────────

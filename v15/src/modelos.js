@@ -38,11 +38,11 @@ export const MODELOS = {
     { et: "1HP",    hp: 1,    secciones: 40, ancho: 0.33, bandeja: 1000 }
   ],
   car: [
-    { et: "Mod.73 — 1/2HP",  modelo: "Mod.73",  dobles: false, ancho: 1.20, cantVent: 2 },
-    { et: "Mod.93 — 3/4HP",  modelo: "Mod.93",  dobles: false, ancho: 1.40, cantVent: 2 },
-    { et: "Mod.104 — 3/4HP", modelo: "Mod.104", dobles: false, ancho: 1.60, cantVent: 2 },
-    { et: "Mod.124 — 1HP",   modelo: "Mod.124", dobles: false, ancho: 1.80, cantVent: 3 },
-    { et: "Mod.154 — 1,5HP", modelo: "Mod.154", dobles: true,  ancho: 2.20, cantVent: 4 }
+    { et: "Mod.73 — 1/2HP",  modelo: "Mod.73",  dobles: false, secciones: 3, ancho: 1.20, cantVent: 2 },
+    { et: "Mod.93 — 3/4HP",  modelo: "Mod.93",  dobles: false, secciones: 3, ancho: 1.40, cantVent: 2 },
+    { et: "Mod.104 — 3/4HP", modelo: "Mod.104", dobles: false, secciones: 3, ancho: 1.60, cantVent: 2 },
+    { et: "Mod.124 — 1HP",   modelo: "Mod.124", dobles: false, secciones: 3, ancho: 1.80, cantVent: 3 },
+    { et: "Mod.154 — 1,5HP", modelo: "Mod.154", dobles: true,  secciones: 4, ancho: 2.20, cantVent: 4 }
   ],
   pt: [
     { et: "1/3HP — 0,80m",  hp: 0.33, secciones: 3, ancho: 0.80 },

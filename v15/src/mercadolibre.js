@@ -48,9 +48,10 @@ export const FAMILIA = {
 };
 
 const hpTexto = hp => `${fmtHP(hp)} Hp`;
-// Las carniceras no guardan las secciones como campo: las declara el perfil.
+// Las carniceras declaran las secciones en el perfil (enchapada: 3 o 4 según el
+// modelo; sin enchapar: las que se cargan). Si el perfil las declara, mandan.
 const medidaTexto = (perfil, e) => {
-  const sec = e.secDobles ?? e.secciones ?? (perfil?.seccionesFicha ? perfil.seccionesFicha(e) : null);
+  const sec = perfil?.seccionesFicha ? perfil.seccionesFicha(e) : (e.secDobles ?? e.secciones ?? null);
   if (!sec || !e.ancho) return null;
   return `${sec}x${e.ancho.toFixed(2).replace(".", ",")} Mtrs`;
 };
